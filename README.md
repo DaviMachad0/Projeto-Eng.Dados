@@ -4,8 +4,9 @@ CRUD em Python sobre o esquema `universidade`, com PostgreSQL (AWS RDS) e MongoD
 
 | Pasta | Conteúdo |
 |---|---|
-| `parte1_postgres/` | **Parte 1** – CRUD relacional (usuario, professor, leciona, turma) |
-| `parte2_mongodb/` | **Parte 2** – criação das coleções (validadores e índices), migração do PostgreSQL e CRUD (usuarios, estudantes, vinculos, cursos) |
+| `parte1_postgres/` | **Parte 1** - CRUD relacional (usuario, professor, leciona, turma) |
+| `parte2_mongodb/` | **Parte 2** - criação das coleções (validadores e índices), migração do PostgreSQL e CRUD (usuarios, estudantes, vinculos, cursos) |
+| `parte3_apacheHop/` | **Parte 3** - arquivos do Apache Hop (pipelines e workflow)
 | `db/init/` | Scripts SQL para criar e popular o banco relacional |
 
 ## Pré-requisitos
@@ -26,19 +27,22 @@ Crie o banco `universidade_db` no RDS e execute, nesta ordem (por exemplo, no pg
 1. `db/init/01-universidade.sql` – cria o esquema `universidade` e insere os dados;
 2. `db/init/02-ajusta-sequences.sql` – alinha as sequences (o script do passo 1 insere ids explícitos; sem este ajuste, o primeiro INSERT de turma sem id gera chave duplicada).
 
-## Parte 1 – CRUD relacional
+## Parte 1 - CRUD relacional
 ```bash
 python -m parte1_postgres.main
 ```
 Menu interativo: escolha a tabela (usuario, professor, turma, leciona) e a operação (inserir, listar, ler um, atualizar, remover). Após cada operação o programa mostra a linha afetada.
 
-## Parte 2 – MongoDB
+## Parte 2 - MongoDB
 ```bash
 python -m parte2_mongodb.setup_colecoes --reset    # cria as 12 coleções, com validadores e índices
 python -m parte2_mongodb.migrar_postgres --reset   # copia os dados do PostgreSQL para o MongoDB
 python -m parte2_mongodb.main                      # CRUD: usuarios, estudantes, vinculos, cursos
 ```
 Mapeamento: as 16 tabelas do esquema viram 12 coleções (vínculo fica embutido em `estudantes`; leciona, alocação e cursa ficam embutidos em `turmas`). O detalhamento está no relatório da Parte 2.
+
+## Parte 3 - Apache Hop
+Adicione os arquivos da pasta em um enviroment do Apache Hop e configure as variáveis do LEIA-ME.txt
 
 ## Observações
 - A integridade referencial no MongoDB é verificada pela aplicação (`parte2_mongodb/crud.py`), replicando os `ON DELETE` do esquema relacional.
