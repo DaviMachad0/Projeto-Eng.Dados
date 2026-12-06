@@ -1,0 +1,7 @@
+Variáveis necessárias (definir em um arquivo de configuração do environment):
+PG_HOST, PG_USER, PG_PASS    -> PostgreSQL de origem (universidade_db)
+DW_USER, DW_PASS             -> banco do esquema estrela (dw_universidade)
+MONGO_HOST, MONGO_USER, MONGO_PASS -> MongoDB
+DATA_DIR                     -> pasta com os CSVs do dados.ufs.br
+
+Para executar: abrir o workflow w_etl_completo e rodar.

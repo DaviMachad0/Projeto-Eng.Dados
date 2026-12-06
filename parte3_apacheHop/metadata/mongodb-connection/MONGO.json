@@ -1,0 +1,20 @@
+{
+  "authenticationDatabaseName": "admin",
+  "journaled": true,
+  "dbName": "universidade",
+  "authenticationUser": "${MONGO_USER}",
+  "connectTimeoutMs": "",
+  "writeConcern": "",
+  "authenticationPassword": "${MONGO_PASS}",
+  "connectionType": "STANDARD",
+  "usingAllReplicaSetMembers": false,
+  "usingSslSocketFactory": false,
+  "replicationTimeoutMs": "",
+  "hostname": "${MONGO_HOST}",
+  "virtualPath": "",
+  "port": "27017",
+  "name": "MONGO",
+  "readPreference": "PRIMARY",
+  "socketTimeoutMs": "",
+  "authenticationMechanism": "SCRAM_SHA_1"
+}
